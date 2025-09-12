@@ -1,0 +1,83 @@
+/* clients/static/clients/css/style.css */
+
+/* Couleurs principales pour la CEET (pour les boutons et badges) */
+:root {
+    --ceet-rouge-principal: #ee131b; /* Un rouge plus doux pour les boutons importants */
+    --ceet-jaune-principal: #ffd900; /* Un jaune doré pour les boutons d'action */
+    --cendre-clair: #ffffff; /* La couleur gris cendre pour les fonds */
+    --gris-fonce: #343a40; /* Un gris foncé pour le texte sur les couleurs claires */
+}
+
+/* --- Styles pour les boutons et les badges --- */
+.btn-primary, .btn-primary:hover, .btn-primary:focus {
+    background-color: var(--ceet-rouge-principal) !important;
+    border-color: var(--ceet-rouge-principal) !important;
+}
+
+.btn-warning, .btn-warning:hover, .btn-warning:focus {
+    background-color: var(--ceet-jaune-principal) !important;
+    border-color: var(--ceet-jaune-principal) !important;
+    color: var(--gris-fonce) !important;
+}
+
+.btn-danger, .btn-danger:hover, .btn-danger:focus {
+    background-color: #ff0019 !important;
+    border-color: #ff0019 !important;
+}
+
+.badge.bg-warning {
+    background-color: var(--ceet-jaune-principal) !important;
+    color: var(--gris-fonce) !important;
+}
+
+.badge.bg-info {
+    background-color: #5bc0de !important;
+}
+
+/* --- Nouveaux styles pour la barre latérale et la navigation --- */
+
+/* La barre latérale (menu à gauche) en blanc */
+#sidebar-wrapper {
+    background-color: white !important;
+}
+
+.sidebar-heading {
+    color: var(--gris-fonce) !important;
+}
+
+.list-group-item {
+    background-color: white !important;
+    color: var(--gris-fonce) !important;
+}
+
+.list-group-item:hover,
+.list-group-item:focus {
+    background-color: var(--cendre-clair) !important;
+}
+
+/* Lien de menu actif (en jaune) */
+.list-group-item.active {
+    background-color: var(--ceet-jaune-principal) !important;
+    color: var(--gris-fonce) !important;
+    font-weight: bold;
+}
+
+/* Barre de navigation supérieure en blanc */
+.navbar, .navbar-light {
+    background-color: white !important;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand,
+.text-muted {
+    color: var(--gris-fonce) !important;
+}
+
+/* --- Le fond du corps de la page --- */
+body {
+    background-image: url('../123.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}

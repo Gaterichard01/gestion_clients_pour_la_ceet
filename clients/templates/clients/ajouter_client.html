@@ -1,0 +1,167 @@
+{% extends "clients/base.html" %}
+{% load widget_tweaks %}
+
+{% block title %}Ajouter Client{% endblock %}
+
+{% block content %}
+<h1 class="mt-4">Ajouter un Client</h1>
+<p class="text-muted">Remplissez le formulaire ci-dessous pour créer un nouveau client.</p>
+
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card shadow-sm p-4">
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" role="alert">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                <div class="mb-3">
+                    <label for="{{ form.nom.id_for_label }}" class="form-label">Nom</label>
+                    {{ form.nom|add_class:"form-control" }}
+                    {% if form.nom.errors %}
+                        <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.prenom.id_for_label }}" class="form-label">Prénom</label>
+                    {{ form.prenom|add_class:"form-control" }}
+                    {% if form.prenom.errors %}
+                        <div class="text-danger small mt-1">{{ form.prenom.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.telephone.id_for_label }}" class="form-label">Téléphone</label>
+                    {{ form.telephone|add_class:"form-control" }}
+                    {% if form.telephone.errors %}
+                        <div class="text-danger small mt-1">{{ form.telephone.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.whatsapp.id_for_label }}" class="form-label">WhatsApp</label>
+                    {{ form.whatsapp|add_class:"form-control" }}
+                    {% if form.whatsapp.errors %}
+                        <div class="text-danger small mt-1">{{ form.whatsapp.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
+                    {{ form.email|add_class:"form-control" }}
+                    {% if form.email.errors %}
+                        <div class="text-danger small mt-1">{{ form.email.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.adresse_geo.id_for_label }}" class="form-label">Adresse Géographique</label>
+                    {{ form.adresse_geo|add_class:"form-control" }}
+                    {% if form.adresse_geo.errors %}
+                        <div class="text-danger small mt-1">{{ form.adresse_geo.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.photo.id_for_label }}" class="form-label">Photo</label>
+                    {{ form.photo|add_class:"form-control" }}
+                    {% if form.photo.errors %}
+                        <div class="text-danger small mt-1">{{ form.photo.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.statut.id_for_label }}" class="form-label">Statut</label>
+                    {{ form.statut|add_class:"form-control" }}
+                    {% if form.statut.errors %}
+                        <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.type_piece_identite.id_for_label }}" class="form-label">Type de Pièce d'identité</label>
+                    {{ form.type_piece_identite|add_class:"form-control" }}
+                    {% if form.type_piece_identite.errors %}
+                        <div class="text-danger small mt-1">{{ form.type_piece_identite.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.numero_piece_identite.id_for_label }}" class="form-label">Numéro de Pièce d'identité</label>
+                    {{ form.numero_piece_identite|add_class:"form-control" }}
+                    {% if form.numero_piece_identite.errors %}
+                        <div class="text-danger small mt-1">{{ form.numero_piece_identite.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.piece_identite_file.id_for_label }}" class="form-label">Fichier de Pièce d'identité</label>
+                    {{ form.piece_identite_file|add_class:"form-control" }}
+                    {% if form.piece_identite_file.errors %}
+                        <div class="text-danger small mt-1">{{ form.piece_identite_file.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label for="{{ form.lieu_etablissement.id_for_label }}" class="form-label">Lieu d'établissement</label>
+                    {{ form.lieu_etablissement|add_class:"form-control" }}
+                    {% if form.lieu_etablissement.errors %}
+                        <div class="text-danger small mt-1">{{ form.lieu_etablissement.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.date_etablissement.id_for_label }}" class="form-label">Date d'établissement</label>
+                    {{ form.date_etablissement|add_class:"form-control" }}
+                    {% if form.date_etablissement.errors %}
+                        <div class="text-danger small mt-1">{{ form.date_etablissement.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.personne_a_contacter.id_for_label }}" class="form-label">Personne à contacter</label>
+                    {{ form.personne_a_contacter|add_class:"form-control" }}
+                    {% if form.personne_a_contacter.errors %}
+                        <div class="text-danger small mt-1">{{ form.personne_a_contacter.errors }}</div>
+                    {% endif %}
+                </div>
+                <div class="mb-3">
+                    <label for="{{ form.agence.id_for_label }}" class="form-label">Agence</label>
+                    {{ form.agence|add_class:"form-control" }}
+                    {% if form.agence.errors %}
+                        <div class="text-danger small mt-1">{{ form.agence.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                <div id="proprietaire-section" style="display: none;">
+                    <h5 class="mt-4">Informations du propriétaire</h5>
+                    <p class="text-muted">Si le client est un locataire, veuillez fournir les informations de son propriétaire.</p>
+                    <div class="mb-3">
+                        <label for="{{ form.proprietaire.id_for_label }}" class="form-label">Propriétaire</label>
+                        {{ form.proprietaire|add_class:"form-control" }}
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3">Ajouter</button>
+                <a href="{% url 'clients:liste_clients' %}" class="btn btn-secondary mt-3">Annuler</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', (event) => {
+    const statutSelect = document.getElementById('id_statut');
+    const proprietaireSection = document.getElementById('proprietaire-section');
+
+    function toggleProprietaireFields() {
+        if (statutSelect.value === 'locataire') {
+            proprietaireSection.style.display = 'block';
+        } else {
+            proprietaireSection.style.display = 'none';
+        }
+    }
+
+    statutSelect.addEventListener('change', toggleProprietaireFields);
+    // On appelle la fonction au chargement de la page pour le cas de la modification
+    toggleProprietaireFields();
+});
+</script>
+{% endblock %}

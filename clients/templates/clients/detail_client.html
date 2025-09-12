@@ -1,0 +1,78 @@
+{% extends "clients/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card shadow-sm">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h4 class="mb-0">Détails du client : {{ client.nom }} {{ client.prenom }}</h4>
+                    <div>
+                        <a href="{% url 'clients:modifier_client' client.pk %}" class="btn btn-warning btn-sm">Modifier</a>
+                        <a href="{% url 'clients:supprimer_client' client.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            {% if client.photo %}
+                                <img src="{{ client.photo.url }}" alt="Photo de {{ client.nom }}" class="img-fluid rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                            {% else %}
+                                <div class="bg-light rounded-circle d-flex align-items-center justify-content-center mb-3" style="width: 150px; height: 150px;">
+                                    <i class="fas fa-user-circle text-secondary" style="font-size: 80px;"></i>
+                                </div>
+                            {% endif %}
+                            <h5 class="mt-2">{{ client.nom }} {{ client.prenom }}</h5>
+                            <span class="badge {% if client.statut == 'proprietaire' %}bg-success{% else %}bg-info{% endif %}">{{ client.statut|title }}</span>
+                        </div>
+                        <div class="col-md-8">
+                            <ul class="list-group list-group-flush">
+                                <li class="list-group-item"><strong>Téléphone:</strong> {{ client.telephone }}</li>
+                                <li class="list-group-item"><strong>WhatsApp:</strong> {% if client.whatsapp %}{{ client.whatsapp }}{% else %}Non renseigné{% endif %}</li>
+                                <li class="list-group-item"><strong>Email:</strong> {% if client.email %}{{ client.email }}{% else %}Non renseigné{% endif %}</li>
+                                <li class="list-group-item"><strong>Adresse:</strong> {{ client.adresse_geo }}</li>
+                                <li class="list-group-item">
+                                    <strong>Pièce d'identité:</strong> 
+                                    {% if client.type_piece_identite %}
+                                        {{ client.get_type_piece_identite_display }} - {{ client.numero_piece_identite }}
+                                        {% if client.piece_identite_file %}
+                                            <a href="{{ client.piece_identite_file.url }}" target="_blank" class="ms-2 badge bg-primary">Voir le fichier</a>
+                                        {% endif %}
+                                    {% else %}
+                                        Non renseigné
+                                    {% endif %}
+                                </li>
+                                {% if client.statut == 'locataire' and client.proprietaire %}
+                                    <li class="list-group-item"><strong>Propriétaire:</strong> {{ client.proprietaire.nom }} {{ client.proprietaire.prenom }}</li>
+                                {% endif %}
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="mt-4">
+                        <h5>Historique</h5>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item">
+                                <strong>Créé par:</strong> 
+                                {% if client.cree_par %}
+                                    {{ client.cree_par.username }} le {{ client.date_creation|date:"d M Y à H:i" }}
+                                {% else %}
+                                    (Utilisateur inconnu) le {{ client.date_creation|date:"d M Y à H:i" }}
+                                {% endif %}
+                            </li>
+                            <li class="list-group-item">
+                                <strong>Dernière modification par:</strong> 
+                                {% if client.modifie_par %}
+                                    {{ client.modifie_par.username }} le {{ client.date_modification|date:"d M Y à H:i" }}
+                                {% else %}
+                                    (Utilisateur inconnu) le {{ client.date_modification|date:"d M Y à H:i" }}
+                                {% endif %}
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

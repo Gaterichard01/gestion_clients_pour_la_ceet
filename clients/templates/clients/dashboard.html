@@ -1,0 +1,119 @@
+{% extends "clients/base.html" %}
+{% block title %}Tableau de Bord{% endblock %}
+
+{% block content %}
+<h1 class="mt-4">Tableau de Bord</h1>
+<p class="text-muted">Vue d'ensemble de vos clients</p>
+
+<a href="{% url 'clients:ajouter_client' %}" class="btn btn-primary float-end">
+    <i class="fas fa-plus me-2"></i>Nouveau Client
+</a>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Total Clients</h5>
+                    <i class="fas fa-users fa-2x text-primary"></i>
+                </div>
+                <h2 class="card-text">{{ total_clients }}</h2>
+                <p class="card-text text-muted">
+                    <i class="fas fa-arrow-up text-success me-1"></i>+{{ pourcentage_total|floatformat:2 }}% ce mois
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Propriétaires</h5>
+                    <i class="fas fa-home fa-2x text-warning"></i>
+                </div>
+                <h2 class="card-text">{{ proprietaire_count }}</h2>
+                <p class="card-text text-muted">
+                    <i class="fas fa-arrow-up text-success me-1"></i>+{{ pourcentage_proprietaire|floatformat:2 }}% ce mois
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center">
+                    <h5 class="card-title">Locataires</h5>
+                    <i class="fas fa-key fa-2x text-info"></i>
+                </div>
+                <h2 class="card-text">{{ locataire_count }}</h2>
+                <p class="card-text text-muted">
+                    <i class="fas fa-arrow-up text-success me-1"></i>+{{ pourcentage_locataire|floatformat:2 }}% ce mois
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm p-4">
+            <h5 class="card-title">Répartition des clients</h5>
+            <canvas id="statutChart"></canvas>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+{{ proprietaire_count|json_script:"proprietaire-count" }}
+{{ locataire_count|json_script:"locataire-count" }}
+
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        const proprietaireCount = JSON.parse(document.getElementById('proprietaire-count').textContent);
+        const locataireCount = JSON.parse(document.getElementById('locataire-count').textContent);
+
+        const data = {
+            labels: [
+                'Propriétaires',
+                'Locataires'
+            ],
+            datasets: [{
+                label: 'Répartition des clients',
+                data: [proprietaireCount, locataireCount],
+                backgroundColor: [
+                    '#36a2eb',
+                    '#ff6384'
+                ],
+                hoverOffset: 4
+            }]
+        };
+
+        const config = {
+            type: 'pie',
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Pourcentage de Locataires et Propriétaires'
+                    }
+                }
+            },
+        };
+
+        const statutChart = new Chart(
+            document.getElementById('statutChart'),
+            config
+        );
+    });
+</script>
+{% endblock %}

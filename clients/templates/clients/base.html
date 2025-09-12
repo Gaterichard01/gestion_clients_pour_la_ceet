@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestion des Clients{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    {# Lier le fichier CSS personnalisé #}
+    <link rel="stylesheet" href="{% static 'clients/css/style.css' %}">
+    
+    <style>
+        /* Ce bloc CSS interne est désormais obsolète, on utilisera uniquement style.css */
+        body {
+            background-color: #f0f2f5;
+        }
+        #wrapper {
+            display: flex;
+        }
+        #sidebar-wrapper {
+            width: 250px;
+            min-height: 100vh;
+            background-color: #fff;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        #page-content-wrapper {
+            flex: 1;
+        }
+        .sidebar-heading {
+            padding: 1.5rem 1rem;
+            font-size: 1.2rem;
+        }
+        .list-group-item {
+            border-radius: 0;
+        }
+        .list-group-item.active {
+            background-color: #4c51bf;
+            border-color: #4c51bf;
+        }
+    </style>
+</head>
+<body>
+    <div class="d-flex" id="wrapper">
+        <div class="border-end" id="sidebar-wrapper">
+            <div class="sidebar-heading text-center py-4 fs-4 fw-bold text-uppercase border-bottom">
+                <img src="{% static 'clients/logo.webp' %}" alt="Logo CEET" style="width: 50px;">
+                CEET
+            </div>
+            <div class="list-group list-group-flush">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'clients:dashboard' %}" class="list-group-item list-group-item-action p-4 {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                        <i class="fas fa-tachometer-alt me-2"></i>Tableau de Bord
+                    </a>
+                    <a href="{% url 'clients:liste_clients' %}" class="list-group-item list-group-item-action p-4 {% if 'liste_clients' in request.resolver_match.url_name or 'detail_client' in request.resolver_match.url_name or 'modifier_client' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-users me-2"></i>Liste des Clients
+                    </a>
+                    <a href="{% url 'clients:ajouter_client' %}" class="list-group-item list-group-item-action p-4 {% if 'ajouter_client' in request.resolver_match.url_name %}active{% endif %}">
+                        <i class="fas fa-plus me-2"></i>Nouveau Client
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+        <div id="page-content-wrapper">
+            <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+                <div class="container-fluid">
+                    <div class="d-flex align-items-center ms-auto">
+                        {% if user.is_authenticated %}
+                            <span class="me-2 text-muted">Bonjour, {{ user.username }}</span>
+                            <a href="{% url 'logout' %}" class="btn btn-sm btn-outline-danger">Déconnexion</a>
+                        {% else %}
+                            <a href="{% url 'login' %}" class="btn btn-sm btn-outline-success">Connexion</a>
+                        {% endif %}
+                    </div>
+                </div>
+            </nav>
+            <div class="container-fluid p-4">
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+                {% block content %}{% endblock %}
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/all.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -7,7 +7,7 @@ SECRET_KEY = 'django-insecure-@8)=s+$5n7+8s5kj(_y$8_v%j#7qjvc+(9@2c3s30-8%d$ir)2
 
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.137.4']
+ALLOWED_HOSTS = ['127.0.0.1', 'localhost', '192.168.137.1']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -35,7 +35,7 @@ ROOT_URLCONF = 'ceet_project.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / "templates"], 
+        'DIRS': [os.path.join(BASE_DIR, 'clients', 'templates')], 
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -99,4 +99,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 LOGIN_URL = '/accounts/login/'
 
 # URL vers laquelle un utilisateur est redirigé après s'être connecté.
-LOGIN_REDIRECT_URL = '/clients/'
+LOGIN_REDIRECT_URL = '/clients/dashboard/'
+
+# Configuration pour afficher les emails dans le terminal (pour les tests)
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'

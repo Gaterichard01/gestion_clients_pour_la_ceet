@@ -21,55 +21,20 @@
                     </div>
                 {% endif %}
 
-                <div class="mb-3">
-                    <label for="{{ form.nom.id_for_label }}" class="form-label">Nom</label>
-                    {{ form.nom|add_class:"form-control" }}
-                    {% if form.nom.errors %}
-                        <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                {# -- Champs de base -- #}
+                {% for field in form %}
+                    {% if field.name != 'proprietaire' and field.name != 'date_etablissement' %}
+                    <div class="mb-3">
+                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                        {{ field|add_class:"form-control" }}
+                        {% if field.errors %}
+                            <div class="text-danger small mt-1">{{ field.errors }}</div>
+                        {% endif %}
+                    </div>
                     {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.prenom.id_for_label }}" class="form-label">Prénom</label>
-                    {{ form.prenom|add_class:"form-control" }}
-                    {% if form.prenom.errors %}
-                        <div class="text-danger small mt-1">{{ form.prenom.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.telephone.id_for_label }}" class="form-label">Téléphone</label>
-                    {{ form.telephone|add_class:"form-control" }}
-                    {% if form.telephone.errors %}
-                        <div class="text-danger small mt-1">{{ form.telephone.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.whatsapp.id_for_label }}" class="form-label">WhatsApp</label>
-                    {{ form.whatsapp|add_class:"form-control" }}
-                    {% if form.whatsapp.errors %}
-                        <div class="text-danger small mt-1">{{ form.whatsapp.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.email.id_for_label }}" class="form-label">Email</label>
-                    {{ form.email|add_class:"form-control" }}
-                    {% if form.email.errors %}
-                        <div class="text-danger small mt-1">{{ form.email.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.adresse_geo.id_for_label }}" class="form-label">Adresse Géographique</label>
-                    {{ form.adresse_geo|add_class:"form-control" }}
-                    {% if form.adresse_geo.errors %}
-                        <div class="text-danger small mt-1">{{ form.adresse_geo.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.statut.id_for_label }}" class="form-label">Statut</label>
-                    {{ form.statut|add_class:"form-control" }}
-                    {% if form.statut.errors %}
-                        <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
-                    {% endif %}
-                </div>
+                {% endfor %}
+
+                {# -- Champ de photo spécifique -- #}
                 <div class="mb-3">
                     <label for="{{ form.photo.id_for_label }}" class="form-label">Photo</label>
                     {{ form.photo }}
@@ -81,62 +46,54 @@
                         <img src="{{ client.photo.url }}" alt="Photo de profil actuelle" class="img-fluid rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
                     {% endif %}
                 </div>
-                
+
+                {# -- Champs spécifiques pour la validation -- #}
                 <div class="mb-3">
-                    <label for="{{ form.type_piece_identite.id_for_label }}" class="form-label">Type de Pièce d'identité</label>
+                    <label for="{{ form.type_piece_identite.id_for_label }}" class="form-label">{{ form.type_piece_identite.label }}</label>
                     {{ form.type_piece_identite|add_class:"form-control" }}
                     {% if form.type_piece_identite.errors %}
                         <div class="text-danger small mt-1">{{ form.type_piece_identite.errors }}</div>
                     {% endif %}
                 </div>
                 <div class="mb-3">
-                    <label for="{{ form.numero_piece_identite.id_for_label }}" class="form-label">Numéro de Pièce d'identité</label>
+                    <label for="{{ form.numero_piece_identite.id_for_label }}" class="form-label">{{ form.numero_piece_identite.label }}</label>
                     {{ form.numero_piece_identite|add_class:"form-control" }}
                     {% if form.numero_piece_identite.errors %}
                         <div class="text-danger small mt-1">{{ form.numero_piece_identite.errors }}</div>
                     {% endif %}
                 </div>
+                
+                {# -- Champs restants et le reste du formulaire -- #}
                 <div class="mb-3">
-                    <label for="{{ form.piece_identite_file.id_for_label }}" class="form-label">Fichier de Pièce d'identité</label>
-                    {{ form.piece_identite_file|add_class:"form-control" }}
-                    {% if form.piece_identite_file.errors %}
-                        <div class="text-danger small mt-1">{{ form.piece_identite_file.errors }}</div>
-                    {% endif %}
-                </div>
-
-                <div class="mb-3">
-                    <label for="{{ form.lieu_etablissement.id_for_label }}" class="form-label">Lieu d'établissement</label>
-                    {{ form.lieu_etablissement|add_class:"form-control" }}
-                    {% if form.lieu_etablissement.errors %}
-                        <div class="text-danger small mt-1">{{ form.lieu_etablissement.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.date_etablissement.id_for_label }}" class="form-label">Date d'établissement</label>
+                    <label for="{{ form.date_etablissement.id_for_label }}" class="form-label">{{ form.date_etablissement.label }}</label>
                     {{ form.date_etablissement|add_class:"form-control" }}
                     {% if form.date_etablissement.errors %}
                         <div class="text-danger small mt-1">{{ form.date_etablissement.errors }}</div>
                     {% endif %}
                 </div>
                 <div class="mb-3">
-                    <label for="{{ form.personne_a_contacter.id_for_label }}" class="form-label">Personne à contacter</label>
+                    <label for="{{ form.personne_a_contacter.id_for_label }}" class="form-label">{{ form.personne_a_contacter.label }}</label>
                     {{ form.personne_a_contacter|add_class:"form-control" }}
                     {% if form.personne_a_contacter.errors %}
                         <div class="text-danger small mt-1">{{ form.personne_a_contacter.errors }}</div>
                     {% endif %}
                 </div>
                 <div class="mb-3">
-                    <label for="{{ form.agence.id_for_label }}" class="form-label">Agence</label>
+                    <label for="{{ form.agence.id_for_label }}" class="form-label">{{ form.agence.label }}</label>
                     {{ form.agence|add_class:"form-control" }}
                     {% if form.agence.errors %}
                         <div class="text-danger small mt-1">{{ form.agence.errors }}</div>
                     {% endif %}
                 </div>
+                
                 <div id="proprietaire-section" style="display: none;">
                     <h5 class="mt-4">Informations du propriétaire</h5>
                     <div class="mb-3">
-                        <label for="{{ form.proprietaire.id_for_label }}" class="form-label">Propriétaire</label>
+                        <label for="{{ form.proprietaire.id_for_label }}" class="form-label">{{ form.proprietaire.label }}</label>
                         {{ form.proprietaire|add_class:"form-control" }}
+                        {% if form.proprietaire.errors %}
+                            <div class="text-danger small mt-1">{{ form.proprietaire.errors }}</div>
+                        {% endif %}
                     </div>
                 </div>
 
@@ -151,6 +108,15 @@
 document.addEventListener('DOMContentLoaded', (event) => {
     const statutSelect = document.getElementById('id_statut');
     const proprietaireSection = document.getElementById('proprietaire-section');
+    const idTypeSelect = document.getElementById('id_type_piece_identite');
+    const idNumberInput = document.getElementById('id_numero_piece_identite');
+
+    const formats = {
+        'Passeport': 9,
+        'Carte d\'identité': 11,
+        'Carte E-ID': 12,
+        'Carte d\'électeur': 11
+    };
 
     function toggleProprietaireFields() {
         if (statutSelect.value === 'locataire') {
@@ -160,9 +126,26 @@ document.addEventListener('DOMContentLoaded', (event) => {
         }
     }
 
-    statutSelect.addEventListener('change', toggleProprietaireFields);
-    // On appelle la fonction au chargement de la page pour le cas de la modification
+    function updateInputLength() {
+        const selectedValue = idTypeSelect.value;
+        const maxLength = formats[selectedValue] || null;
+
+        if (maxLength) {
+            idNumberInput.setAttribute('maxlength', maxLength);
+            idNumberInput.placeholder = `Entrer un numéro de ${selectedValue} (${maxLength} caractères)`;
+        } else {
+            idNumberInput.removeAttribute('maxlength');
+            idNumberInput.placeholder = `Entrer un numéro de pièce d'identité`;
+        }
+    }
+
+    // Appeler les fonctions au chargement de la page pour le cas de la modification
     toggleProprietaireFields();
+    updateInputLength();
+
+    // Ajouter les écouteurs d'événements
+    statutSelect.addEventListener('change', toggleProprietaireFields);
+    idTypeSelect.addEventListener('change', updateInputLength);
 });
 </script>
 {% endblock %}

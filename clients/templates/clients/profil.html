@@ -1,0 +1,55 @@
+{% extends "clients/base.html" %}
+{% load static %}
+{% block title %}Mon Profil{% endblock %}
+
+{% block content %}
+<h1 class="mt-4">Mon Profil</h1>
+<p class="text-muted">Gérez vos informations et préférences.</p>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card p-4 mt-4">
+            <h5 class="card-title">Informations du Compte</h5>
+            <form method="POST">
+                {% csrf_token %}
+                {{ user_form.as_p }}
+                <button type="submit" class="btn btn-primary">Mettre à jour</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4 mt-4">
+            <h5 class="card-title">Préférences</h5>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input" type="checkbox" id="{{ profile_form.mode_sombre.id_for_label }}" name="{{ profile_form.mode_sombre.name }}" {% if profile_form.mode_sombre.value %}checked{% endif %}>
+                    <label class="form-check-label" for="{{ profile_form.mode_sombre.id_for_label }}">Activer le mode sombre</label>
+                </div>
+                <button type="submit" class="btn btn-primary">Sauvegarder les préférences</button>
+            </form>
+            
+            <hr class="my-4">
+
+            <h5 class="card-title">Sécurité</h5>
+            <p>
+                <a href="#" class="btn btn-secondary">Changer le mot de passe</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'clients/js/dark-mode.js' %}"></script>
+{% endblock %}

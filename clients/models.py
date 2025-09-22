@@ -2,17 +2,17 @@ from django.db import models
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from django.contrib.auth.models import User
-from datetime import date # Importe le module 'date' pour la date d'établissement
+from datetime import date
 import random
 import string
 
-# On définit les choix pour le statut du client
+# les choix pour le statut du client
 STATUT_CHOICES = (
     ('proprietaire', 'Propriétaire'),
     ('locataire', 'Locataire'),
 )
 
-# On définit les choix pour les pièces d'identité
+# les choix pour les pièces d'identité
 PIECE_IDENTITE_CHOICES = (
     ('CNI', 'Carte Nationale d\'Identité'),
     ('PASSEPORT', 'Passeport'),
@@ -20,7 +20,7 @@ PIECE_IDENTITE_CHOICES = (
     ('CARTE_ELECTEUR', 'Carte d\'Électeur'),
 )
 
-# On définit un modèle simple pour l'agence si ce n'est pas déjà fait
+# Modèle simple pour l'agence 
 class Agence(models.Model):
     nom = models.CharField(max_length=100)
     code = models.CharField(max_length=20, unique=True, null=True, blank=True)
@@ -33,10 +33,10 @@ class Client(models.Model):
     reference = models.CharField(max_length=20, unique=True, blank=True)
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
-    telephone = models.CharField(max_length=15, unique=True, help_text="Format du Togo : +228 9X XX XX XX")
-    whatsapp = models.CharField(max_length=15, blank=True, null=True)
+    telephone = models.CharField(max_length=13, unique=True, help_text="Format du Togo : +228 9XXXXXXX")
+    whatsapp = models.CharField(max_length=13, blank=True, null=True)
     email = models.EmailField(blank=True, null=True)
-    adresse_geo = models.TextField(default="Adresse inconnue")
+    adresse_geo = models.TextField(default="")
     photo = models.ImageField(upload_to='clients_photos/', blank=True, null=True)
     
     # Champ pour le statut
@@ -50,10 +50,10 @@ class Client(models.Model):
     date_etablissement = models.DateField(blank=True, null=True, help_text="Date d'établissement de la pièce d'identité")
     personne_a_contacter = models.CharField(max_length=200, blank=True, null=True, help_text="Nom et contact d'une personne à prévenir")
     
-    # Le champ 'agence' doit être une clé étrangère vers le modèle Agence
+    # Le champ 'agence' est une  clé étrangère vers le modèle Agence
     agence = models.ForeignKey(Agence, on_delete=models.SET_NULL, null=True, blank=True)
     
-    # Ce champ va lier un locataire à un propriétaire (qui est aussi un Client)
+    # Ce champ qui va  lier un locataire à un propriétaire (qui est aussi un Client)
     proprietaire = models.ForeignKey(
         'self', 
         on_delete=models.SET_NULL, 
@@ -64,7 +64,7 @@ class Client(models.Model):
         help_text="Sélectionnez le propriétaire pour ce locataire. Laissez vide si c'est un propriétaire."
     )
 
-    # Nouveaux champs pour l'historique des modifications
+    # Champs pour l'historique des modifications
     cree_par = models.ForeignKey(
         User, 
         on_delete=models.SET_NULL, 
@@ -102,3 +102,10 @@ class Client(models.Model):
 
     def __str__(self):
         return f"{self.nom} {self.prenom}"
+        
+# NOUVEAU MODÈLE 'Profil' 
+class Profil(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+
+    def __str__(self):
+        return f'Profil de {self.user.username}'

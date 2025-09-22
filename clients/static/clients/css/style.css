@@ -2,10 +2,10 @@
 
 /* Couleurs principales pour la CEET (pour les boutons et badges) */
 :root {
-    --ceet-rouge-principal: #ee131b; /* Un rouge plus doux pour les boutons importants */
-    --ceet-jaune-principal: #ffd900; /* Un jaune doré pour les boutons d'action */
-    --cendre-clair: #ffffff; /* La couleur gris cendre pour les fonds */
-    --gris-fonce: #343a40; /* Un gris foncé pour le texte sur les couleurs claires */
+    --ceet-rouge-principal: #ee131b;
+    --ceet-jaune-principal: #ffd900;
+    --cendre-clair: #ffffff;
+    --gris-fonce: #343a40;
 }
 
 /* --- Styles pour les boutons et les badges --- */
@@ -75,9 +75,67 @@
 
 /* --- Le fond du corps de la page --- */
 body {
+    font-family: "Bookman Old Style", Georgia, serif;
     background-image: url('../123.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
+}
+
+/* --- Styles pour le mode sombre --- */
+.dark-mode {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+.dark-mode .sidebar-heading {
+    color: #e0e0e0;
+}
+
+.dark-mode .list-group-item {
+    background-color: #1e1e1e;
+    color: #b0b0b0;
+}
+
+.dark-mode .list-group-item.active {
+    background-color: #383838;
+    color: #ffffff;
+}
+
+.dark-mode .card,
+.dark-mode .navbar {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0;
+    border-color: #333 !important;
+}
+.dark-mode .card-body,
+.dark-mode .card-header {
+    background-color: #1e1e1e !important;
+    color: #e0e0e0;
+}
+.dark-mode .table {
+    color: #e0e0e0;
+}
+
+.dark-mode .table-striped tbody tr:nth-of-type(odd) {
+    background-color: #222;
+}
+
+.dark-mode .btn-secondary {
+    background-color: #444;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+.dark-mode .form-control {
+    background-color: #2e2e2e;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+.dark-mode .form-control:focus {
+    background-color: #2e2e2e;
+    color: #e0e0e0;
+    border-color: #666;
 }

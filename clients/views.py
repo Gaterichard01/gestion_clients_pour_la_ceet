@@ -1,5 +1,3 @@
-# clients/views.py
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Q
 from django.core.paginator import Paginator
@@ -9,9 +7,10 @@ from django.http import HttpResponse
 import openpyxl
 from datetime import datetime, timedelta
 from django.db.models import Count
-
-from .models import Client
-from .forms import ClientForm
+from .models import Client, Profil
+from .forms import ClientForm, ExportForm, UserUpdateForm
+import pandas as pd
+import io
 
 @login_required
 def dashboard(request):
@@ -44,7 +43,7 @@ def dashboard(request):
         if precedent > 0:
             return round(((actuel - precedent) / precedent) * 100, 2)
         elif actuel > 0:
-            return 100  # Augmentation de 100% si le mois précédent était à zéro
+            return 100 
         return 0
 
     pourcentage_total = calculer_pourcentage(clients_ce_mois, clients_mois_precedent)
@@ -66,8 +65,6 @@ def dashboard(request):
 
     return render(request, 'clients/dashboard.html', context)
     
-# ... (le reste de ton code, comme liste_clients, etc.) ...
-
 @login_required
 def liste_clients(request):
     """
@@ -90,12 +87,12 @@ def liste_clients(request):
         clients = clients.filter(statut=statut)
     
     # Ajoute la pagination
-    paginator = Paginator(clients, 10)  # Affiche 10 clients par page
+    paginator = Paginator(clients, 10) 
     page_number = request.GET.get('page')
     page_obj = paginator.get_page(page_number)
 
     context = {
-        'clients': page_obj,  # On envoie l'objet de pagination au template
+        'clients': page_obj, 
         'recherche': recherche,
         'statut_selectionne': statut,
     }
@@ -126,13 +123,11 @@ def ajouter_client(request):
             if client.statut == 'proprietaire':
                 client.proprietaire = None
             
-            # Ajout des informations sur l'utilisateur qui a créé le client
             client.cree_par = request.user
             client.save()
             messages.success(request, 'Le client a été ajouté avec succès.')
             return redirect('clients:liste_clients')
         else:
-            # Cette ligne va afficher les erreurs dans le terminal
             print(form.errors) 
             messages.error(request, 'Veuillez corriger les erreurs du formulaire.')
     else:
@@ -142,7 +137,6 @@ def ajouter_client(request):
         'form': form
     }
     return render(request, 'clients/ajouter_client.html', context)
-
 
 @login_required
 def modifier_client(request, pk):
@@ -156,11 +150,13 @@ def modifier_client(request, pk):
         if form.is_valid():
             client = form.save(commit=False)
             
-            # Ajout de l'utilisateur qui a modifié le client
             client.modifie_par = request.user
             client.save()
             messages.success(request, 'Les informations du client ont été mises à jour avec succès.')
             return redirect('clients:detail_client', pk=client.pk)
+        else:
+            print(form.errors)
+            messages.error(request, 'Veuillez corriger les erreurs du formulaire.')
     else:
         form = ClientForm(instance=client)
     
@@ -187,6 +183,7 @@ def supprimer_client(request, pk):
     }
     return render(request, 'clients/supprimer_client.html', context)
 
+@login_required
 def exporter_clients_excel(request):
     """
     Vue pour exporter la liste des clients en fichier Excel.
@@ -228,10 +225,10 @@ def exporter_clients_excel(request):
     # Remplir les lignes avec les données des clients
     row_num = 2
     for client in clients:
-        # --- CORRECTION : SEULEMENT DATE DE CRÉATION A UN FUSEAU HORAIRE ---
+        
         # On utilise .replace(tzinfo=None) uniquement sur les champs de type DateTimeField
         date_creation = client.date_creation.replace(tzinfo=None) if client.date_creation else None
-        # ------------------------------------------------------------------
+        
         
         row = [
             client.reference,
@@ -245,11 +242,11 @@ def exporter_clients_excel(request):
             client.get_type_piece_identite_display(),
             client.numero_piece_identite,
             client.lieu_etablissement,
-            client.date_etablissement, # Ce champ est de type DateField, il n'a pas besoin de correction
+            client.date_etablissement, # Champ de type DateField
             client.personne_a_contacter,
             client.agence.nom if client.agence else '',
             client.cree_par.get_full_name() if client.cree_par else '',
-            date_creation,  # Utilise la date corrigée
+            date_creation,  
         ]
         
         for col_num, cell_value in enumerate(row, 1):
@@ -260,3 +257,19 @@ def exporter_clients_excel(request):
 
     workbook.save(response)
     return response
+
+@login_required
+def profil(request):
+    if request.method == 'POST':
+        user_form = UserUpdateForm(request.POST, instance=request.user)
+        if user_form.is_valid():
+            user_form.save()
+            messages.success(request, 'Votre profil a été mis à jour avec succès.')
+            return redirect('clients:profil')
+    else:
+        user_form = UserUpdateForm(instance=request.user)
+    
+    context = {
+        'user_form': user_form
+    }
+    return render(request, 'clients/profil.html', context)

@@ -18,6 +18,21 @@ class ClientForm(forms.ModelForm):
     
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+        
+        # Liste des champs que tu veux rendre obligatoires avec une étoile
+        required_fields = [
+            'type_piece_identite', 'numero_piece_identite', 'lieu_etablissement',
+            'date_etablissement', 'agence', 'nom', 'prenom', 'telephone',
+            'adresse_geo', 'personne_a_contacter', 'statut'
+        ]
+
+        # On ajoute un astérisque (*) aux labels des champs obligatoires
+        for field_name, field in self.fields.items():
+            if field_name in required_fields:
+                field.required = True
+                field.label += ' *'
+        
+        # On gère le cas de la modification
         instance = kwargs.get('instance')
         if instance and instance.statut == 'proprietaire':
             del self.fields['proprietaire']
@@ -34,6 +49,14 @@ class ClientForm(forms.ModelForm):
             self.add_error('proprietaire', "Un client 'Propriétaire' ne peut pas avoir de propriétaire.")
             
         return cleaned_data
+    
+    def clean_telephone(self):
+        telephone = self.cleaned_data.get('telephone')
+        if not telephone.isdigit() or len(telephone) != 8:
+            raise forms.ValidationError("Le numéro de téléphone doit contenir exactement 8 chiffres.")
+        
+        # On ajoute le préfixe +228 avant de sauvegarder le numéro
+        return f"+228{telephone}"
 
     # ✅ Validation stricte du numéro de pièce
     def clean_numero_piece_identite(self):

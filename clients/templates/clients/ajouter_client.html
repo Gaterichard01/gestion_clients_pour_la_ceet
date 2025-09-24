@@ -22,21 +22,52 @@
                     </div>
                 {% endif %}
 
-                {% for field in form %}
-                    {% if field.name != 'proprietaire' %}
-                    <div class="mb-3">
-                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                        {{ field|add_class:"form-control" }}
-                        {% if field.name == "numero_piece_identite" %}
-                            <div class="small text-muted mt-1" id="char-counter">0 caractères</div>
-                        {% endif %}
-                        {% if field.errors %}
-                            <div class="text-danger small mt-1">{{ field.errors }}</div>
-                        {% endif %}
-                    </div>
+                {# -- Affichage des champs Nom et Prénom en premier -- #}
+                <div class="mb-3">
+                    <label for="{{ form.nom.id_for_label }}" class="form-label">{{ form.nom.label }}</label>
+                    {{ form.nom|add_class:"form-control" }}
+                    {% if form.nom.errors %}
+                        <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
                     {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.prenom.id_for_label }}" class="form-label">{{ form.prenom.label }}</label>
+                    {{ form.prenom|add_class:"form-control" }}
+                    {% if form.prenom.errors %}
+                        <div class="text-danger small mt-1">{{ form.prenom.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                {# -- On insère le champ Téléphone corrigé ici, entre le prénom et le reste -- #}
+                <div class="mb-3">
+                    <label for="{{ form.telephone.id_for_label }}" class="form-label">{{ form.telephone.label }}</label>
+                    <div class="input-group">
+                        <span class="input-group-text">+228</span>
+                        <input type="tel" name="{{ form.telephone.name }}" id="{{ form.telephone.id_for_label }}" class="form-control" maxlength="8" required>
+                    </div>
+                    {% if form.telephone.errors %}
+                        <div class="text-danger small mt-1">{{ form.telephone.errors }}</div>
+                    {% endif %}
+                </div>
+
+                {# -- On boucle sur le reste des champs, en excluant ceux déjà affichés -- #}
+                {% for field in form %}
+                {% if field.name not in 'nom,prenom,telephone,proprietaire' %}
+                <div class="mb-3">
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field|add_class:"form-control" }}
+                    {% if field.name == "numero_piece_identite" %}
+                        <div class="small text-muted mt-1" id="char-counter">0 caractères</div>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
+                    {% endif %}
+                </div>
+                {% endif %}
                 {% endfor %}
 
+                {# -- Le champ propriétaire, qui est géré par JavaScript -- #}
                 <div id="proprietaire-section" style="display: none;">
                     <h5 class="mt-4">Informations du propriétaire</h5>
                     <p class="text-muted">Si le client est un locataire, veuillez fournir les informations de son propriétaire.</p>
@@ -65,10 +96,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const charCounter = document.getElementById('char-counter');
 
     const formats = {
-        'Passeport': 9,
-        "Carte d'identité": 11,
-        'Carte E-ID': 12,
-        "Carte d'électeur": 11
+        'PASSEPORT': 9,
+        "CNI": 11,
+        'CARTE_EID': 12,
+        "CARTE_ELECTEUR": 11
+    };
+    
+    const displayFormats = {
+        'PASSEPORT': 'Passeport',
+        "CNI": 'Carte d\'identité',
+        'CARTE_EID': 'Carte E-ID',
+        "CARTE_ELECTEUR": 'Carte d\'électeur'
     };
 
     function toggleProprietaireFields() {
@@ -85,7 +123,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (maxLength) {
             idNumberInput.setAttribute('maxlength', maxLength);
-            idNumberInput.placeholder = `Entrer un numéro de ${selectedValue} (${maxLength} caractères)`;
+            idNumberInput.placeholder = `Entrer un numéro de ${displayFormats[selectedValue]} (${maxLength} caractères)`;
         } else {
             idNumberInput.removeAttribute('maxlength');
             idNumberInput.placeholder = `Entrer un numéro de pièce d'identité`;
@@ -115,12 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // ✅ Forcer la bonne config dès le chargement
     toggleProprietaireFields();
     updateInputLength();
     enforceMaxLength();
 
-    // ✅ Bloquer la saisie en temps réel
     statutSelect.addEventListener('change', toggleProprietaireFields);
     if (idTypeSelect && idNumberInput) {
         idTypeSelect.addEventListener('change', updateInputLength);

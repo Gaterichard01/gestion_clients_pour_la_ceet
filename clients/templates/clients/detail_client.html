@@ -43,7 +43,40 @@
                                     {% endif %}
                                 </li>
                                 {% if client.statut == 'locataire' and client.proprietaire %}
-                                    <li class="list-group-item"><strong>Propriétaire:</strong> {{ client.proprietaire.nom }} {{ client.proprietaire.prenom }}</li>
+                                <hr class="mt-4">
+                                <div class="mt-4">
+                                    <h5>Informations du propriétaire</h5>
+                                    <ul class="list-group list-group-flush">
+                                        <li class="list-group-item">
+                                            <strong>Nom et Prénom:</strong> 
+                                            {{ client.proprietaire.nom }} {{ client.proprietaire.prenom }}
+                                        </li>
+                                        <li class="list-group-item">
+                                            <strong>Téléphone:</strong> 
+                                            {% if client.proprietaire.telephone %}
+                                                {{ client.proprietaire.telephone }}
+                                            {% else %}
+                                                Non renseigné
+                                            {% endif %}
+                                        </li>
+                                        <li class="list-group-item">
+                                            <strong>Email:</strong> 
+                                            {% if client.proprietaire.email %}
+                                                {{ client.proprietaire.email }}
+                                            {% else %}
+                                                Non renseigné
+                                            {% endif %}
+                                        </li>
+                                        <li class="list-group-item">
+                                            <strong>Pièce d'identité:</strong> 
+                                            {% if client.proprietaire.type_piece_identite %}
+                                                {{ client.proprietaire.get_type_piece_identite_display }} - {{ client.proprietaire.numero_piece_identite }}
+                                            {% else %}
+                                                Non renseigné
+                                            {% endif %}
+                                        </li>
+                                    </ul>
+                                </div>
                                 {% endif %}
                             </ul>
                         </div>

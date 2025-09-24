@@ -21,73 +21,79 @@
                     </div>
                 {% endif %}
 
-                {# -- Champs de base -- #}
-                {% for field in form %}
-                    {% if field.name != 'proprietaire' and field.name != 'date_etablissement' %}
-                    <div class="mb-3">
-                        <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
-                        {{ field|add_class:"form-control" }}
-                        {% if field.errors %}
-                            <div class="text-danger small mt-1">{{ field.errors }}</div>
+                {# -- Affichage des champs Nom et Prénom en premier -- #}
+                <div class="mb-3">
+                    <label for="{{ form.nom.id_for_label }}" class="form-label">{{ form.nom.label }}</label>
+                    {{ form.nom|add_class:"form-control" }}
+                    {% if form.nom.errors %}
+                        <div class="text-danger small mt-1">{{ form.nom.errors }}</div>
+                    {% endif %}
+                </div>
+
+                <div class="mb-3">
+                    <label for="{{ form.prenom.id_for_label }}" class="form-label">{{ form.prenom.label }}</label>
+                    {{ form.prenom|add_class:"form-control" }}
+                    {% if form.prenom.errors %}
+                        <div class="text-danger small mt-1">{{ form.prenom.errors }}</div>
+                    {% endif %}
+                </div>
+                
+                {# -- On insère le champ Téléphone corrigé ici -- #}
+                <div class="mb-3">
+                    <label for="{{ form.telephone.id_for_label }}" class="form-label">{{ form.telephone.label }}</label>
+                    <div class="input-group">
+                        <span class="input-group-text">+228</span>
+                        {% if form.instance %}
+                            {% with form.instance.telephone as tel %}
+                                {% if tel and tel|length > 3 %}
+                                    <input type="tel" name="{{ form.telephone.name }}" id="{{ form.telephone.id_for_label }}" class="form-control" value="{{ tel|slice:'4:' }}" maxlength="8" required>
+                                {% else %}
+                                    {{ form.telephone|add_class:"form-control" }}
+                                {% endif %}
+                            {% endwith %}
+                        {% else %}
+                            {{ form.telephone|add_class:"form-control" }}
                         {% endif %}
                     </div>
+                    {% if form.telephone.errors %}
+                        <div class="text-danger small mt-1">{{ form.telephone.errors }}</div>
                     {% endif %}
-                {% endfor %}
-
-                {# -- Champ de photo spécifique -- #}
+                </div>
+                
+                {# -- On boucle sur le reste des champs, en excluant ceux déjà affichés -- #}
+                {% for field in form %}
+                {% if field.name not in 'nom,prenom,telephone,statut,proprietaire' %}
                 <div class="mb-3">
-                    <label for="{{ form.photo.id_for_label }}" class="form-label">Photo</label>
-                    {{ form.photo }}
-                    {% if form.photo.errors %}
-                        <div class="text-danger small mt-1">{{ form.photo.errors }}</div>
+                    <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                    {{ field|add_class:"form-control" }}
+                    {% if field.errors %}
+                        <div class="text-danger small mt-1">{{ field.errors }}</div>
                     {% endif %}
-                    {% if client.photo %}
+                    {% if field.name == 'photo' and client.photo %}
                         <p class="mt-2">Photo actuelle :</p>
                         <img src="{{ client.photo.url }}" alt="Photo de profil actuelle" class="img-fluid rounded-circle" style="width: 100px; height: 100px; object-fit: cover;">
                     {% endif %}
                 </div>
+                {% endif %}
+                {% endfor %}
+                
+                {# -- On gère le champ statut qui est spécifique pour le locataire/proprietaire -- #}
+                <div class="mb-3">
+                    <label for="{{ form.statut.id_for_label }}" class="form-label">{{ form.statut.label }}</label>
+                    {{ form.statut|add_class:"form-control" }}
+                    {% if form.statut.errors %}
+                        <div class="text-danger small mt-1">{{ form.statut.errors }}</div>
+                    {% endif %}
+                </div>
 
-                {# -- Champs spécifiques pour la validation -- #}
-                <div class="mb-3">
-                    <label for="{{ form.type_piece_identite.id_for_label }}" class="form-label">{{ form.type_piece_identite.label }}</label>
-                    {{ form.type_piece_identite|add_class:"form-control" }}
-                    {% if form.type_piece_identite.errors %}
-                        <div class="text-danger small mt-1">{{ form.type_piece_identite.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.numero_piece_identite.id_for_label }}" class="form-label">{{ form.numero_piece_identite.label }}</label>
-                    {{ form.numero_piece_identite|add_class:"form-control" }}
-                    {% if form.numero_piece_identite.errors %}
-                        <div class="text-danger small mt-1">{{ form.numero_piece_identite.errors }}</div>
-                    {% endif %}
-                </div>
-                
-                {# -- Champs restants et le reste du formulaire -- #}
-                <div class="mb-3">
-                    <label for="{{ form.date_etablissement.id_for_label }}" class="form-label">{{ form.date_etablissement.label }}</label>
-                    {{ form.date_etablissement|add_class:"form-control" }}
-                    {% if form.date_etablissement.errors %}
-                        <div class="text-danger small mt-1">{{ form.date_etablissement.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.personne_a_contacter.id_for_label }}" class="form-label">{{ form.personne_a_contacter.label }}</label>
-                    {{ form.personne_a_contacter|add_class:"form-control" }}
-                    {% if form.personne_a_contacter.errors %}
-                        <div class="text-danger small mt-1">{{ form.personne_a_contacter.errors }}</div>
-                    {% endif %}
-                </div>
-                <div class="mb-3">
-                    <label for="{{ form.agence.id_for_label }}" class="form-label">{{ form.agence.label }}</label>
-                    {{ form.agence|add_class:"form-control" }}
-                    {% if form.agence.errors %}
-                        <div class="text-danger small mt-1">{{ form.agence.errors }}</div>
-                    {% endif %}
-                </div>
-                
+                {# -- Le champ propriétaire, avec le lien de modification -- #}
                 <div id="proprietaire-section" style="display: none;">
-                    <h5 class="mt-4">Informations du propriétaire</h5>
+                    <h5 class="mt-4 d-flex justify-content-between align-items-center">
+                        Informations du propriétaire
+                        {% if client.statut == 'locataire' and client.proprietaire %}
+                            <a href="{% url 'clients:modifier_client' client.proprietaire.pk %}" class="btn btn-sm btn-info">Modifier le propriétaire</a>
+                        {% endif %}
+                    </h5>
                     <div class="mb-3">
                         <label for="{{ form.proprietaire.id_for_label }}" class="form-label">{{ form.proprietaire.label }}</label>
                         {{ form.proprietaire|add_class:"form-control" }}
@@ -111,15 +117,18 @@ document.addEventListener('DOMContentLoaded', (event) => {
     const idTypeSelect = document.getElementById('id_type_piece_identite');
     const idNumberInput = document.getElementById('id_numero_piece_identite');
 
+    const statutProprietaire = 'proprietaire';
+    const statutLocataire = 'locataire';
+
     const formats = {
-        'Passeport': 9,
-        'Carte d\'identité': 11,
-        'Carte E-ID': 12,
-        'Carte d\'électeur': 11
+        'PASSEPORT': 9,
+        'CNI': 11,
+        'CARTE_EID': 12,
+        'CARTE_ELECTEUR': 11
     };
 
     function toggleProprietaireFields() {
-        if (statutSelect.value === 'locataire') {
+        if (statutSelect.value === statutLocataire) {
             proprietaireSection.style.display = 'block';
         } else {
             proprietaireSection.style.display = 'none';
@@ -132,18 +141,16 @@ document.addEventListener('DOMContentLoaded', (event) => {
 
         if (maxLength) {
             idNumberInput.setAttribute('maxlength', maxLength);
-            idNumberInput.placeholder = `Entrer un numéro de ${selectedValue} (${maxLength} caractères)`;
+            idNumberInput.placeholder = `Entrer un numéro de ${idTypeSelect.options[idTypeSelect.selectedIndex].text} (${maxLength} caractères)`;
         } else {
             idNumberInput.removeAttribute('maxlength');
             idNumberInput.placeholder = `Entrer un numéro de pièce d'identité`;
         }
     }
 
-    // Appeler les fonctions au chargement de la page pour le cas de la modification
     toggleProprietaireFields();
     updateInputLength();
 
-    // Ajouter les écouteurs d'événements
     statutSelect.addEventListener('change', toggleProprietaireFields);
     idTypeSelect.addEventListener('change', updateInputLength);
 });
